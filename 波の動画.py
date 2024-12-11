@@ -22,7 +22,7 @@ def init():
 
 # アニメーションの更新関数
 def update(t):
-    y = amplitude * np.sin(2 * np.pi * (x - speed * t) / wavelength)
+    y = np.where(x <= speed * t, -amplitude * np.sin(2 * np.pi * (x - speed * t) / wavelength), 0)
     line.set_ydata(y)
     return line,
 
@@ -38,6 +38,7 @@ def stop(event):
 def reset(event):
     ani.event_source.stop()
     line.set_ydata(np.zeros_like(x))
+    ani.frame_seq = ani.new_frame_seq()  # Reset the frame sequence to start from t=0
     plt.draw()
 
 # ボタンの設定
