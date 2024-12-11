@@ -15,6 +15,13 @@ plt.subplots_adjust(bottom=0.2)
 x = np.linspace(0, 10, 1000)
 line, = ax.plot(x, np.zeros_like(x))
 
+# x軸を点線で表示
+ax.axhline(0, color='black', linestyle='--')
+ax.axvline(0, color='black')
+
+# 赤い点の初期設定
+point, = ax.plot([0], [0], 'ro')
+
 # アニメーションの初期化関数
 def init():
     line.set_ydata(np.zeros_like(x))
@@ -24,7 +31,11 @@ def init():
 def update(t):
     y = np.where(x <= speed * t, -amplitude * np.sin(2 * np.pi * (x - speed * t) / wavelength), 0)
     line.set_ydata(y)
-    return line,
+    
+    # 赤い点の位置を更新
+    point_y = amplitude * np.sin(2 * np.pi * speed * t / wavelength)
+    point.set_data([0], [point_y])
+    return line, point
 
 # スタートボタンのコールバック関数
 def start(event):
@@ -53,6 +64,6 @@ btn_stop.on_clicked(stop)
 btn_reset.on_clicked(reset)
 
 # アニメーションの設定
-ani = animation.FuncAnimation(fig, update, frames=np.arange(0, 10, 0.1), init_func=init, blit=True)
+ani = animation.FuncAnimation(fig, update, frames=np.arange(0, 10, 0.05), init_func=init, blit=True, interval=20)
 
 plt.show()
