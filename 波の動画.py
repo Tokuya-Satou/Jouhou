@@ -10,6 +10,7 @@ speed = 1
 
 # グラフの設定
 fig, ax = plt.subplots()
+plt.ylim(-1.5, 1.5)
 plt.subplots_adjust(bottom=0.2)
 x = np.linspace(0, 10, 1000)
 line, = ax.plot(x, np.zeros_like(x))
