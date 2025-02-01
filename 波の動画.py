@@ -64,6 +64,6 @@ btn_stop.on_clicked(stop)
 btn_reset.on_clicked(reset)
 
 # アニメーションの設定
-ani = animation.FuncAnimation(fig, update, frames=np.arange(0, 10, 0.05), init_func=init, blit=True, interval=20)
+ani = animation.FuncAnimation(fig, update, frames=np.arange(0, 20, 0.05), init_func=init, blit=True, interval=20)
 
 plt.show()
