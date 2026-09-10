@@ -1,0 +1,5 @@
+google-generativeai
+requests
+PyPDF2
+python-dotenv
+beautifulsoup4

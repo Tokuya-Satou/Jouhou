@@ -1,0 +1,14 @@
+# 認証・秘密情報
+.env
+
+# PyInstaller ビルド成果物
+build/
+dist/
+*.spec
+
+# Python
+__pycache__/
+*.pyc
+
+# エディタ
+.vscode/
